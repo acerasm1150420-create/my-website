@@ -2,221 +2,265 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<title>模擬微軟登入頁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微軟風格登入頁（Enter鍵可用）</title>
 <style>
-html, body {
-  margin:0; padding:0; height:100%;
-  font-family:"Segoe UI", sans-serif;
-  display:flex; justify-content:center; align-items:center;
-  background: #ffffff;
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f2f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
 }
 
-.login-box {
-  background-color:white;
-  padding:40px;
-  border-radius:8px;
-  box-shadow:0 0 25px rgba(0,0,0,0.2);
-  width:360px;
-  text-align:left;
-  overflow:hidden;
-  position:relative;
+.login-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 400px;
+    height: 300px;
+    text-align: left; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
 }
 
 .logo {
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  margin-bottom: 20px;
+    width: 28px;
 }
 
-.logo img {
-  width:26px;
-  height:26px;
-  margin-right:10px;
+.logo-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: #605e5c;
 }
 
-.logo span {
-  font-size:24px;
-  font-weight:bold;
-  color:#000;
+.login-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 8px 0 18px 0;
 }
 
-h2 {
-  margin-top:0;
-  margin-bottom:5px;
+.input-wrapper {
+    width: 100%;
+    margin-bottom: 10px;
 }
 
-/* 底線輸入框樣式 */
-input {
-  width:100%;
-  padding:8px 0;
-  margin:5px 0 5px 0;
-  font-size:16px;
-  border:none;
-  border-bottom:1px solid #ccc;
-  outline:none;
-  background:transparent;
-}
-input:focus { border-bottom:2px solid #0078D7; }
-
-#create-account, #forgot-account {
-  margin-top:10px;
-  font-size:14px;
-  color:#666;
-}
-#create-account a, #forgot-account a {
-  color:#0078D7;
-  text-decoration:none;
-  cursor:pointer;
-}
-#create-account a:hover, #forgot-account a:hover { text-decoration:underline; }
-
-#error-msg {
-  color:red;
-  margin-top:10px;
-  display:none;
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+    text-align: left;
 }
 
-.loading { display:none; margin-top:15px; }
-.dot {
-  height:10px; width:10px;
-  border-radius:50%;
-  display:inline-block;
-  margin:0 3px;
-  background: linear-gradient(45deg, #0078D7, #00A4EF);
-  background-size:200% 200%;
+input[type="text"]:focus, input[type="password"]:focus {
+    border-bottom: 2px solid #0078D4;
 }
 
-#userinfo { margin-top:20px; }
-
-#action-button {
-  padding:10px 20px;
-  font-size:16px;
-  background-color:#0078D7;
-  color:white;
-  border:none;
-  border-radius:4px;
-  cursor:pointer;
-  display:block;
-  margin-top:10px;
-  margin-left:auto;
+.prompt-container {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    margin-bottom: 18px;
+    gap: 12px;
+    align-items: flex-start;
 }
-#action-button:hover { transform:scale(1.05); }
 
-#back-button {
-  display:none;
-  margin-bottom:10px;
-  background:none;
-  border:none;
-  color:#0078D7;
-  cursor:pointer;
-  font-size:14px;
-  padding:0;
+.signup-prompt,
+.help-prompt {
+    font-size: 13px;  
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #666;
 }
-#back-button:hover { text-decoration:underline; }
 
+.signup-prompt a,
+.help-prompt a {
+    color: #0078D4;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.signup-prompt a:hover,
+.help-prompt a:hover {
+    text-decoration: underline;
+}
+
+.button-container-next {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%; 
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+}
+
+button {
+    padding: 8px 24px;
+    background-color: #0078D4;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #005A9E;
+}
+
+.back-button {
+    background-color: transparent;
+    color: #0078D4;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    text-decoration: underline;
+}
+
+.step {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.5s ease;
+}
+
+.step.active {
+    opacity: 1;
+    transform: translateX(0);
+    position: relative;
+}
+
+.account-display {
+    font-size: 14px;
+    color: #605e5c;
+    margin-bottom: 10px;
+}
 </style>
 </head>
 <body>
-
-<div class="login-box">
-  <div class="logo">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft Logo">
-    <span>Microsoft</span>
-  </div>
-
-  <h2>登入</h2>
-  <button id="back-button" onclick="backStep()">上一步</button>
-
-  <div id="email-section">
-    <input type="email" id="email" placeholder="電子郵件、電話或 Skype" />
-    <div id="create-account">
-      沒有帳戶嗎？<a onclick="createAccount()">建立一個吧!</a>
+<div class="login-container">
+    <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft Logo" class="logo">
+        <div class="logo-text">Microsoft</div>
     </div>
-    <div id="forgot-account">
-      <a onclick="forgotAccount()">無法存取您的帳戶嗎?</a>
-    </div>
-  </div>
+    <div class="login-title">登入</div>
 
-  <div id="password-section" style="display:none;">
-    <p id="show-email"></p>
-    <input type="password" id="password" placeholder="密碼" />
-    <p id="error-msg">帳號或密碼錯誤</p>
-    <div class="loading" id="loading">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    </div>
-  </div>
+    <!-- 帳號頁 -->
+    <form id="step1Form" class="step active" onsubmit="goToStep2(event)">
+        <div class="input-wrapper">
+            <input type="text" id="email" placeholder="電子郵件、電話或 Skype" required>
+        </div>
+        <div class="prompt-container">
+            <div class="signup-prompt">沒有帳戶嗎?<a href="#">建立一個吧!</a></div>
+            <div class="help-prompt"><a href="#">無法存取您的帳戶嗎?</a></div>
+        </div>
+        <div class="button-container-next">
+            <button type="submit">下一步</button>
+        </div>
+    </form>
 
-  <button id="action-button" onclick="handleAction()">下一步</button>
-  <div id="userinfo"></div>
+    <!-- 密碼頁 -->
+    <form id="step2Form" class="step" onsubmit="login(event)">
+        <div class="account-display" id="accountDisplay"></div>
+        <div class="input-wrapper">
+            <input type="password" id="password" placeholder="密碼" required>
+        </div>
+        <div class="prompt-container">
+            <div class="help-prompt"><a href="#">無法存取您的帳戶嗎?</a></div>
+        </div>
+        <div class="button-container">
+            <button type="button" class="back-button" onclick="backToStep1()">← 更改帳號</button>
+            <button type="submit">登入</button>
+        </div>
+    </form>
 </div>
 
 <script>
-let step = 1;
-
-function handleAction(){
-  if(step === 1){
-    nextStep();
-  } else if(step === 2){
-    signIn();
-  }
-}
-
-function nextStep(){
-  const email = document.getElementById("email").value;
-  if(!email){ alert("請輸入電子郵件"); return; }
-  document.getElementById("show-email").innerText = email;
-  document.getElementById("email-section").style.display = "none";
-  document.getElementById("password-section").style.display = "block";
-  document.getElementById("action-button").innerText = "登入";
-  document.getElementById("back-button").style.display = "block";
-  document.getElementById("error-msg").style.display = "none";
-  step = 2;
-}
-
-function backStep(){
-  document.getElementById("password-section").style.display = "none";
-  document.getElementById("email-section").style.display = "block";
-  document.getElementById("action-button").innerText = "下一步";
-  document.getElementById("back-button").style.display = "none";
-  document.getElementById("error-msg").style.display = "none";
-  step = 1;
-}
-
-function signIn(){
-  const errorMsg = document.getElementById("error-msg");
-  const loading = document.getElementById("loading");
-  const password = document.getElementById("password").value.trim();
-
-  if(password === ""){
-    errorMsg.style.display = "block"; 
-    return;
-  }
-
-  errorMsg.style.display = "none";
-  loading.style.display = "block";
-
-  setTimeout(()=>{
-    loading.style.display = "none";
-    if(password==="1234"){
-      document.getElementById("userinfo").innerHTML=`<p>登入成功!</p>`;
-      document.getElementById("password-section").style.display = "none";
-      document.getElementById("action-button").style.display = "none";
-      document.getElementById("back-button").style.display = "none";
-    }else{
-      errorMsg.style.display = "block"; 
+function goToStep2(event) {
+    event.preventDefault(); // 阻止表單刷新
+    const emailInput = document.getElementById('email');
+    const email = emailInput.value.trim();
+    if (!email) {
+        alert('請輸入電子郵件或帳號');
+        return;
     }
-  }, 1200);
+    document.getElementById('accountDisplay').textContent = "您正在登入 " + email;
+
+    const step1 = document.getElementById('step1Form');
+    const step2 = document.getElementById('step2Form');
+
+    step1.style.opacity = 0;
+    step1.style.transform = 'translateX(-50px)';
+
+    setTimeout(() => {
+        step1.classList.remove('active');
+        step1.style.transform = 'translateX(50px)';
+
+        step2.classList.add('active');
+        step2.style.opacity = 0;
+        step2.style.transform = 'translateX(50px)';
+        setTimeout(() => {
+            step2.style.opacity = 1;
+            step2.style.transform = 'translateX(0)';
+        }, 50);
+    }, 400);
 }
 
-function createAccount(){
-  alert("建立帳戶功能尚未實作");
+function backToStep1() {
+    const step1 = document.getElementById('step1Form');
+    const step2 = document.getElementById('step2Form');
+
+    step2.style.opacity = 0;
+    step2.style.transform = 'translateX(50px)';
+
+    setTimeout(() => {
+        step2.classList.remove('active');
+        step2.style.transform = 'translateX(-50px)';
+
+        step1.classList.add('active');
+        step1.style.opacity = 0;
+        step1.style.transform = 'translateX(-50px)';
+        setTimeout(() => {
+            step1.style.opacity = 1;
+            step1.style.transform = 'translateX(0)';
+        }, 50);
+    }, 400);
 }
 
-function forgotAccount(){
-  alert("帳戶恢復功能尚未實作");
+function login(event) {
+    event.preventDefault(); // 阻止表單刷新
+    window.location.href = "https://www.youtube.com";
 }
 </script>
-
 </body>
 </html>
